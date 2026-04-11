@@ -1,12 +1,13 @@
 public class SudokuSolver {
-    private int iterations = 0; // Compteur d'appels récursifs
+    private int iterations = 0; 
 
-    /**
-     * Résout la grille par backtracking.
-     * @param grid La grille à résoudre (modifiée en place)
-     * @return true si une solution a été trouvée, false sinon
-     */
+    
     public boolean solve(SudokuGrid grid) {
+        iterations = 0;
+        return solveRecursive(grid);
+    }
+
+    private boolean solveRecursive(SudokuGrid grid) {
         int[] emptyCell = findEmptyCell(grid);
 
         // Plus aucune case vide → grille complète, solution trouvée
@@ -21,7 +22,7 @@ public class SudokuSolver {
                 grid.setCell(row, col, num); // on place le chiffre
                 iterations++;
 
-                if (solve(grid)) return true; // solution trouvée en profondeur
+                if (solveRecursive(grid)) return true; // solution trouvée en profondeur
 
                 // Sinon, backtracking : on efface et on essaie le suivant
                 grid.setCell(row, col, 0);
@@ -32,10 +33,7 @@ public class SudokuSolver {
         return false;
     }
 
-    /**
-     * Trouve la prochaine case vide (valeur 0) dans la grille.
-     * @return tableau [row, col] ou null si aucune case vide
-     */
+   
     private int[] findEmptyCell(SudokuGrid grid) {
         for (int row = 0; row < 9; row++) {
             for (int col = 0; col < 9; col++) {
